@@ -272,7 +272,7 @@ static kern_return_t KernReturnFromErrno(errno_t err)
     } else {
         kernErr = KERN_FAILURE;
     }
-    return err;    
+    return kernErr;    
 }
 
 /////////////////////////////////////////////////////////////////////
@@ -3849,7 +3849,7 @@ static struct vfsops gVFSOps = {
     VFSOPStart,                                 // vfs_start
     VFSOPUnmount,                               // vfs_unmount
     VFSOPRoot,                                  // vfs_root
-    NULL,                                       // vfs_quotactl -- only needed if you support quotes
+    NULL,                                       // vfs_quotactl -- only needed if you support quotas
     VFSOPGetattr,                               // vfs_getattr
     NULL,                                       // vfs_sync     -- not needed for read-only file systems
     VFSOPVget,                                  // vfs_vget

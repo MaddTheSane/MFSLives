@@ -59,7 +59,14 @@ First checked in.
 #include <stdint.h>
 #include <mach/boolean.h>
 #include <sys/time.h>
+#if ! KERNEL
+typedef __uint32_t              user32_addr_t;
+typedef __uint32_t              user32_size_t;
+#include <Kernel/sys/kernel_types.h>
+#include <Kernel/sys/mount.h>
+#else
 #include <sys/mount.h>
+#endif
 #include <sys/vnode.h>
 #if ! KERNEL
     #include "VNodeAttr.h"

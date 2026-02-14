@@ -53,6 +53,12 @@ First checked in.
 
 #include "MFSLivesPseudoMount.h"
 
+typedef __uint32_t              user32_addr_t;
+typedef __uint32_t              user32_size_t;
+
+#include <Kernel/sys/kernel_types.h>
+#include <Kernel/sys/mount.h>
+
 #include <assert.h>
 #include <stdbool.h>
 #include <stdlib.h>

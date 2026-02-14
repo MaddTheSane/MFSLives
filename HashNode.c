@@ -60,6 +60,13 @@ First checked in.
 
 #include <mach/boolean.h>
 #include <sys/vnode.h>
+#if KERNEL
+#include <kern/kern_types.h>
+#include <kern/locks.h>
+#else
+#include <Kernel/kern/kern_types.h>
+#include <Kernel/kern/locks.h>
+#endif
 
 // The following headers are only available to kernel code, which is the default 
 // disposition.  To simplify testing, however, we compile this module for user 

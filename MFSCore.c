@@ -64,6 +64,13 @@ First checked in.
 #include <sys/errno.h>
 #include <sys/stat.h>
 #include <libkern/OSByteOrder.h>
+#if KERNEL
+#include <sys/mount.h>
+#else
+#include <CoreServices/CoreServices.h>
+#include <Kernel/sys/kernel_types.h>
+#include <Kernel/sys/mount.h>
+#endif
 
 #if KERNEL
     #include <sys/utfconv.h>
@@ -514,11 +521,11 @@ static int MFSMDBCheckCore(
 {
     int                                 err;
     const MFSMasterDirectoryBlock *     mdbPtr;
-    uint16_t                            directoryStartBlock;
-    uint16_t                            directoryBlockCount;
-    uint16_t                            allocationBlockCount;
-    uint16_t                            allocationBlocksStartBlock;
-    uint32_t                            allocationBlockSizeInBytes;
+    uint16_t                            directoryStartBlock=0;
+    uint16_t                            directoryBlockCount=0;
+    uint16_t                            allocationBlockCount=0;
+    uint16_t                            allocationBlocksStartBlock=0;
+    uint32_t                            allocationBlockSizeInBytes=0;
     
     // Parameter asserts.
     
@@ -1191,7 +1198,7 @@ extern int MFSDirectoryBlockFindEntryByName(
     // See comments in header.
 {
     int         err;
-    size_t      dirOffset;
+    size_t      dirOffset=0;
     uint8_t *   mfsNameUpper;
 
     assert(directoryBlockPtr != NULL);
@@ -1416,9 +1423,9 @@ extern int MFSForkGetExtent(
     int                             err;
     const MFSMasterDirectoryBlock * mdbPtr;
     uint32_t                        allocationBlockSizeInBytes;
-    uint16_t                        currentAllocationBlock;
+    uint16_t                        currentAllocationBlock=0;
     uint32_t                        currentForkOffsetInBytes;
-    uint32_t                        contiguousPhysicalBytes;
+    uint32_t                        contiguousPhysicalBytes=0;
 
     // Pre-conditions
 

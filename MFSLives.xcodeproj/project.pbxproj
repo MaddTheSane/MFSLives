@@ -141,9 +141,9 @@
 		E45E444208A8E2C50059CA8C /* mount_MFSLives */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = mount_MFSLives; sourceTree = BUILT_PRODUCTS_DIR; };
 		E45E447808A8E4DA0059CA8C /* MountMFSLives.c */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.c; path = MountMFSLives.c; sourceTree = "<group>"; };
 		E46AC636087C2367007C29A0 /* MFSLivesMountArgs.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MFSLivesMountArgs.h; sourceTree = "<group>"; };
-		E49F257E0AE533CB00ACEFFC /* en */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = text.plist.stringsdict; name = en; path = en.lproj/InfoPlist.stringsdict; sourceTree = "<group>"; };
+		E49F257E0AE533CB00ACEFFC /* en */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.stringsdict; name = en; path = en.lproj/InfoPlist.stringsdict; sourceTree = "<group>"; };
 		E49F25820AE533D800ACEFFC /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = fr; path = fr.lproj/InfoPlist.stringsdict; sourceTree = "<group>"; };
-		E4D03B490A7664BF00960318 /* MFSLives.kext.exp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.exports; path = MFSLives.kext.exp; sourceTree = "<group>"; };
+		E4D03B490A7664BF00960318 /* MFSLives.kext.exp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.exports; path = MFSLives.kext.exp; sourceTree = "<group>"; };
 		E4D841130A73AA9C00BEA822 /* MFSLivesPseudoMount.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MFSLivesPseudoMount.h; sourceTree = "<group>"; };
 		E4D841140A73AA9C00BEA822 /* MFSLivesPseudoMount.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = MFSLivesPseudoMount.c; sourceTree = "<group>"; };
 		E4E9FDE60A66E44300FEDE4A /* VNodeAttr.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = VNodeAttr.h; sourceTree = "<group>"; };
@@ -305,7 +305,6 @@
 				32A4FEBB0562C75700D090E7 /* Resources */,
 				32A4FEBD0562C75700D090E7 /* Sources */,
 				32A4FEBF0562C75700D090E7 /* Frameworks */,
-				32A4FEC00562C75700D090E7 /* Rez */,
 			);
 			buildRules = (
 			);
@@ -408,7 +407,7 @@
 		089C1669FE841209C02AAC07 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				LastUpgradeCheck = 0940;
+				LastUpgradeCheck = 1250;
 			};
 			buildConfigurationList = E46AC497087558F9007C29A0 /* Build configuration list for PBXProject "MFSLives" */;
 			compatibilityVersion = "Xcode 3.2";
@@ -452,16 +451,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
-
-/* Begin PBXRezBuildPhase section */
-		32A4FEC00562C75700D090E7 /* Rez */ = {
-			isa = PBXRezBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXRezBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		32A4FEBD0562C75700D090E7 /* Sources */ = {
@@ -566,6 +555,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_IDENTITY = "-";
 				PRODUCT_NAME = TableGenerator;
 			};
 			name = Debug;
@@ -574,6 +564,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_IDENTITY = "-";
 				PRODUCT_NAME = TableGenerator;
 			};
 			name = Release;
@@ -582,6 +573,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_IDENTITY = "-";
 				GCC_PREPROCESSOR_DEFINITIONS = "MACH_ASSERT=1";
 				GCC_WARN_ABOUT_DEPRECATED_FUNCTIONS = NO;
 				OTHER_LDFLAGS = "-liconv";
@@ -593,6 +585,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_IDENTITY = "-";
 				GCC_PREPROCESSOR_DEFINITIONS = "MACH_ASSERT=1";
 				GCC_WARN_ABOUT_DEPRECATED_FUNCTIONS = NO;
 				OTHER_LDFLAGS = "-liconv";
@@ -604,6 +597,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_IDENTITY = "-";
 				PRODUCT_NAME = mount_MFSLives;
 			};
 			name = Debug;
@@ -612,6 +606,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_IDENTITY = "-";
 				PRODUCT_NAME = mount_MFSLives;
 			};
 			name = Release;
@@ -659,7 +654,11 @@
 		E46AC494087558F9007C29A0 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CLANG_ANALYZER_DEADCODE_DEADSTORES = NO;
+				CLANG_ANALYZER_DIVIDE_BY_ZERO = NO;
+				CLANG_ANALYZER_NULL_DEREFERENCE = NO;
 				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_IDENTITY = "-";
 				EXPORTED_SYMBOLS_FILE = MFSLives.kext.exp;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"$(inherited)",
@@ -676,6 +675,7 @@
 				MODULE_VERSION = "$(MasterVersion)";
 				PRODUCT_BUNDLE_IDENTIFIER = "$(MODULE_NAME)";
 				PRODUCT_NAME = MFSLives;
+				RUN_CLANG_STATIC_ANALYZER = YES;
 				WRAPPER_EXTENSION = kext;
 			};
 			name = Debug;
@@ -684,6 +684,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_IDENTITY = "-";
 				EXPORTED_SYMBOLS_FILE = MFSLives.kext.exp;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"$(inherited)",
@@ -708,6 +709,7 @@
 		E46AC498087558F9007C29A0 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
 				CLANG_WARN_BOOL_CONVERSION = YES;
@@ -721,6 +723,7 @@
 				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
 				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
 				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
 				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
 				CLANG_WARN_STRICT_PROTOTYPES = YES;
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
@@ -756,6 +759,7 @@
 		E46AC499087558F9007C29A0 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
 				CLANG_WARN_BOOL_CONVERSION = YES;
@@ -769,6 +773,7 @@
 				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
 				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
 				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
 				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
 				CLANG_WARN_STRICT_PROTOTYPES = YES;
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
@@ -830,6 +835,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_IDENTITY = "-";
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"$(GCC_PREPROCESSOR_DEFINITIONS)",
 					"USER_SPACE_TEST=1",
@@ -842,6 +848,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_IDENTITY = "-";
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"$(GCC_PREPROCESSOR_DEFINITIONS)",
 					"USER_SPACE_TEST=1",

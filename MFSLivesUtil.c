@@ -62,6 +62,10 @@ First checked in.
 #include <errno.h>
 #include <stdbool.h>
 #include <string.h>
+typedef __uint32_t              user32_addr_t;
+typedef __uint32_t              user32_size_t;
+#include <Kernel/sys/kernel_types.h>
+#include <Kernel/sys/mount.h>
 #include <stdlib.h>
 #include <stdio.h>
 #include <getopt.h>
